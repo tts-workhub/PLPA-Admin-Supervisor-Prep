@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLPA Admin Supervisor (BPS-14) Ultimate Preparation Portal - July 2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        govGold: '#D4AF37',
+                        navyBlue: '#0F172A',
+                        emeraldGov: '#059669',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .typing-correct { color: #10B981; background-color: rgba(16, 185, 129, 0.15); }
+        .typing-incorrect { color: #EF4444; background-color: rgba(239, 68, 68, 0.25); text-decoration: underline; }
+        .typing-current { background-color: #3B82F6; color: white; animation: blink 0.8s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col bg-slate-950 text-slate-100">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-emerald-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-emerald-900/30 font-bold text-lg">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-tight text-white flex items-center gap-2">
+                        PLPA <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">BPS-14</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Admin Supervisor Master Portal (Islamabad HQ - July 2026)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="switchTab('ai-tutor')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/30 transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-robot"></i>
+                    <span class="hidden sm:inline font-semibold">Gemini AI Tutor</span>
+                </button>
+                <button onclick="switchTab('settings')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-database text-amber-400"></i>
+                    <span class="hidden sm:inline">GAS Database Sync</span>
+                </button>
+                <div class="h-6 w-px bg-slate-800"></div>
+                <div class="text-xs text-right hidden sm:block">
+                    <span class="block text-slate-400">Candidate:</span>
+                    <span class="font-semibold text-emerald-400">Hafiz Zaheer Ahmad</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row gap-6">
+
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 flex-shrink-0 space-y-4">
+            <nav class="glass-panel p-2 rounded-xl space-y-1">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab active-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition bg-emerald-600 text-white">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-list-check w-5 text-center"></i>
+                    <span>MCQ Practice (50)</span>
+                </button>
+                <button onclick="switchTab('mockexam')" id="tab-mockexam" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-stopwatch w-5 text-center"></i>
+                    <span>Timed Mock Exam</span>
+                </button>
+                <button onclick="switchTab('typing')" id="tab-typing" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-keyboard w-5 text-center"></i>
+                    <span>Typing & Drafting Test</span>
+                </button>
+                <button onclick="switchTab('notes')" id="tab-notes" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-book-bookmark w-5 text-center"></i>
+                    <span>Govt & PLPA Study Hub</span>
+                </button>
+                <button onclick="switchTab('ai-tutor')" id="tab-ai-tutor" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-emerald-400"></i>
+                    <span>Gemini AI Study Tutor</span>
+                </button>
+                <button onclick="switchTab('settings')" id="tab-settings" class="nav-tab w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-400 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-sliders w-5 text-center"></i>
+                    <span>GAS & Cloud Database</span>
+                </button>
+            </nav>
+
+            <!-- Target Readiness Summary Card -->
+            <div class="glass-panel p-4 rounded-xl space-y-3">
+                <div class="flex justify-between items-center text-xs text-slate-400">
+                    <span>Target Vacancy</span>
+                    <span class="text-amber-400 font-bold">1 Seat (Islamabad HQ)</span>
+                </div>
+                <div class="text-sm font-bold text-white">Admin Supervisor BPS-14</div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-slate-400">Readiness Score</span>
+                        <span id="winScorePercent" class="text-emerald-400 font-bold">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="winScoreBar" class="bg-gradient-to-r from-emerald-500 to-amber-400 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+                <div class="text-[11px] text-slate-400 space-y-1">
+                    <p><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> <strong>Navy Preference:</strong> Active priority status</p>
+                    <p><i class="fa-solid fa-bullseye text-amber-400 mr-1"></i> Target Test Score: <strong>85%+</strong></p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dynamic Views Section -->
+        <main class="flex-1 space-y-6">
+
+            <!-- 1. DASHBOARD VIEW -->
+            <section id="view-dashboard" class="tab-view space-y-6">
+                <div class="glass-panel p-6 rounded-2xl relative overflow-hidden border-l-4 border-l-emerald-500">
+                    <div class="relative z-10 space-y-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-white">Welcome back, Hafiz Zaheer Ahmad</h2>
+                                <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mt-1 leading-relaxed">
+                                    Targeting post #1 for <strong>Admin Supervisor (BPS-14)</strong> at Pakistan Land Port Authority (PLPA) HQ Islamabad.
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hidden sm:inline-block">Ex-Navy Priority Status</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-panel p-4 rounded-xl space-y-1">
+                        <span class="text-xs text-slate-400">MCQs Solved</span>
+                        <div class="text-2xl font-bold text-white" id="statMcqTotal">0</div>
+                        <span class="text-[11px] text-emerald-400"><i class="fa-solid fa-circle-check"></i> Overall Acc: <span id="statMcqAcc">0%</span></span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl space-y-1">
+                        <span class="text-xs text-slate-400">Mocks Attempted</span>
+                        <div class="text-2xl font-bold text-white" id="statMocksCompleted">0</div>
+                        <span class="text-[11px] text-amber-400"><i class="fa-solid fa-trophy"></i> Best Score: <span id="statBestMock">0%</span></span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl space-y-1">
+                        <span class="text-xs text-slate-400">Best Typing Speed</span>
+                        <div class="text-2xl font-bold text-white"><span id="statBestWpm">0</span> <span class="text-xs text-slate-400 font-normal">WPM</span></div>
+                        <span class="text-[11px] text-blue-400"><i class="fa-solid fa-keyboard"></i> Accuracy: <span id="statTypingAcc">0%</span></span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl space-y-1">
+                        <span class="text-xs text-slate-400">Database Sync</span>
+                        <div class="text-base font-bold text-slate-300 flex items-center gap-2" id="syncStatusBadge">
+                            <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> Local Only
+                        </div>
+                        <span class="text-[11px] text-slate-400">Google Sheets Ready</span>
+                    </div>
+                </div>
+
+                <!-- Core Practice Modules -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Syllabus Practice Modules</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div onclick="startCategoryPractice('office')" class="glass-panel p-4 rounded-xl cursor-pointer hover:border-emerald-500/50 transition group">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-folder-tree"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white group-hover:text-emerald-400 transition">Secretariat Rules & Filing</h4>
+                                    <p class="text-xs text-slate-400">Note-sheets, DFAs, Diary/Dispatch</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div onclick="startCategoryPractice('gfr')" class="glass-panel p-4 rounded-xl cursor-pointer hover:border-amber-500/50 transition group">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-coins"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white group-hover:text-amber-400 transition">GFR & PPRA Rules</h4>
+                                    <p class="text-xs text-slate-400">Procurements & Financial Approvals</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div onclick="startCategoryPractice('plpa')" class="glass-panel p-4 rounded-xl cursor-pointer hover:border-blue-500/50 transition group">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-truck-fast"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white group-hover:text-blue-400 transition">PLPA & Border Logistics</h4>
+                                    <p class="text-xs text-slate-400">Torkham, Chaman, Taftan, Gabd, Sost</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div onclick="startCategoryPractice('it')" class="glass-panel p-4 rounded-xl cursor-pointer hover:border-purple-500/50 transition group">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white group-hover:text-purple-400 transition">MS Office & Automation</h4>
+                                    <p class="text-xs text-slate-400">Excel formulas, Word & OAS systems</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div onclick="startCategoryPractice('english')" class="glass-panel p-4 rounded-xl cursor-pointer hover:border-pink-500/50 transition group">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white group-hover:text-pink-400 transition">Official Correspondence</h4>
+                                    <p class="text-xs text-slate-400">Grammar, terminology & Drafting</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div onclick="switchTab('typing')" class="glass-panel p-4 rounded-xl cursor-pointer hover:border-cyan-500/50 transition group">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-keyboard"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white group-hover:text-cyan-400 transition">Official Drafting Typing Test</h4>
+                                    <p class="text-xs text-slate-400">Auto-finish & WPM analytics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. MCQ PRACTICE BANK VIEW -->
+            <section id="view-practice" class="tab-view hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">MCQ Practice Bank (50 Questions)</h2>
+                        <p class="text-xs text-slate-400">Filtered question bank with detailed explanations</p>
+                    </div>
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <select id="practiceCategorySelect" onchange="filterPracticeCategory(this.value)" class="w-full sm:w-auto bg-slate-800 border border-slate-700 text-xs text-slate-200 rounded-lg px-3 py-2">
+                            <option value="all">All Categories (50 MCQs)</option>
+                            <option value="office">Secretariat Instructions & Office Filing</option>
+                            <option value="gfr">GFR & PPRA Procurement Rules</option>
+                            <option value="plpa">PLPA & Pakistan Border Terminals</option>
+                            <option value="it">MS Office & Computer Automation</option>
+                            <option value="english">English Drafting & Official Vocabulary</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl space-y-6" id="practiceQuestionCard">
+                    <div id="practiceQuestionBody">
+                        <!-- Questions dynamically rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. TIMED MOCK EXAM VIEW -->
+            <section id="view-mockexam" class="tab-view hidden space-y-6">
+                <div class="glass-panel p-6 rounded-2xl space-y-4 text-center max-w-2xl mx-auto" id="mockStartScreen">
+                    <div class="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">PLPA BPS-14 Full Screening Exam</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Simulates the official federal screening test. Features random 25 questions selected from all syllabus categories.
+                    </p>
+                    <div class="grid grid-cols-3 gap-3 py-3 border-y border-slate-800 text-xs text-slate-400">
+                        <div>Questions: <strong class="text-slate-200 block text-sm">25 MCQs</strong></div>
+                        <div>Time Limit: <strong class="text-slate-200 block text-sm">25 Minutes</strong></div>
+                        <div>Target Pass: <strong class="text-emerald-400 block text-sm">85%+ Score</strong></div>
+                    </div>
+                    <button onclick="startMockExam()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold transition shadow-lg shadow-emerald-900/40">
+                        Start Timed Exam Now
+                    </button>
+                </div>
+
+                <div id="mockExamActiveScreen" class="hidden glass-panel p-6 rounded-2xl space-y-6">
+                    <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+                        <div>
+                            <span class="text-xs text-slate-400">Mock Exam Progress</span>
+                            <div class="text-sm font-bold text-white"><span id="mockCurrentIndex">1</span> of <span id="mockTotalQuestions">25</span> Questions</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400">Time Remaining</span>
+                            <div id="mockTimerDisplay" class="text-lg font-mono font-bold text-amber-400">25:00</div>
+                        </div>
+                    </div>
+
+                    <div id="mockQuestionArea" class="space-y-4">
+                        <!-- Exam question rendered here -->
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                        <button onclick="prevMockQuestion()" id="mockPrevBtn" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 disabled:opacity-50">Previous</button>
+                        <button onclick="nextMockQuestion()" id="mockNextBtn" class="px-5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500">Next Question</button>
+                    </div>
+                </div>
+
+                <div id="mockResultsScreen" class="hidden glass-panel p-6 rounded-2xl space-y-6 text-center">
+                    <h3 class="text-2xl font-bold text-white">Exam Results Breakdown</h3>
+                    <div class="flex justify-center items-center space-x-6">
+                        <div class="text-center">
+                            <span class="text-xs text-slate-400">Score</span>
+                            <div class="text-3xl font-bold text-emerald-400" id="resultScore">0 / 25</div>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-xs text-slate-400">Percentage</span>
+                            <div class="text-3xl font-bold text-white" id="resultPercentage">0%</div>
+                        </div>
+                    </div>
+                    <div id="resultFeedback" class="p-4 rounded-xl bg-slate-800/80 text-sm text-slate-300">
+                        <!-- Dynamic Result Comments -->
+                    </div>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="resetMockExam()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Retake Exam</button>
+                        <button onclick="switchTab('dashboard')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Return to Dashboard</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TYPING & DRAFTING TEST VIEW -->
+            <section id="view-typing" class="tab-view hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Government Drafting & Typing Skill Test</h2>
+                        <p class="text-xs text-slate-400">Practice official note-sheets, memos, and sanctions. Auto-completes upon finishing!</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="shuffleTypingPassage()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-amber-400 border border-slate-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-shuffle"></i> Shuffle Draft
+                        </button>
+                        <select id="typingTimerSelect" class="bg-slate-800 border border-slate-700 text-xs text-slate-200 rounded-lg px-3 py-1.5">
+                            <option value="60">1 Minute</option>
+                            <option value="180" selected>3 Minutes</option>
+                            <option value="300">5 Minutes</option>
+                        </select>
+                        <button onclick="resetTypingTest()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="glass-panel p-3 rounded-xl">
+                        <span class="text-[11px] text-slate-400">Time Left</span>
+                        <div id="typingTimer" class="text-xl font-mono font-bold text-amber-400">03:00</div>
+                    </div>
+                    <div class="glass-panel p-3 rounded-xl">
+                        <span class="text-[11px] text-slate-400">Net Speed</span>
+                        <div id="typingWpm" class="text-xl font-bold text-emerald-400">0 WPM</div>
+                    </div>
+                    <div class="glass-panel p-3 rounded-xl">
+                        <span class="text-[11px] text-slate-400">Accuracy</span>
+                        <div id="typingAccuracy" class="text-xl font-bold text-blue-400">100%</div>
+                    </div>
+                    <div class="glass-panel p-3 rounded-xl">
+                        <span class="text-[11px] text-slate-400">Errors</span>
+                        <div id="typingErrors" class="text-xl font-bold text-red-400">0</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <div class="flex justify-between items-center text-xs text-slate-400">
+                        <span id="typingPassageTitle" class="font-bold text-emerald-400 uppercase tracking-wider">Note-Sheet Draft #1</span>
+                        <span id="typingPassageProgress">0 / 0 Characters</span>
+                    </div>
+
+                    <div id="typingPassageDisplay" class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono leading-relaxed text-slate-300 max-h-52 overflow-y-auto select-none">
+                        <!-- Passage text injected via JS -->
+                    </div>
+
+                    <textarea id="typingInputField" oninput="handleTypingInput()" placeholder="Click 'Start Typing Test' below and begin typing here..." class="w-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 font-mono text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 resize-none h-36" disabled></textarea>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+                        <span>Tip: Federal standard typing requirement is <strong>30–40 WPM</strong> with 90%+ accuracy. Finishing early stops the timer automatically!</span>
+                        <button onclick="startTypingTest()" id="startTypingBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">Start Typing Test</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. STUDY HUB VIEW -->
+            <section id="view-notes" class="tab-view hidden space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white">PLPA & Secretariat High-Yield Study Hub</h2>
+                    <p class="text-xs text-slate-400">Complete reference notes for BPS-14 written exam and interview preparation</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Module 1 -->
+                    <div class="glass-panel p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center space-x-3 text-emerald-400 font-bold">
+                            <i class="fa-solid fa-file-signature text-lg"></i>
+                            <h3>1. Secretariat Filing & Note-Sheets</h3>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">Note-Sheet:</strong> Kept on the left side of file folder; records officer notes, opinions, precedents, and approvals.</li>
+                            <li><strong class="text-white">DFA (Draft for Approval):</strong> Kept on the right side of file folder for sanction.</li>
+                            <li><strong class="text-white">Flagging Rules:</strong> Alphabetical flags (A, B, C) for reference files; Numerical flags (1, 2, 3) for pages under consideration.</li>
+                            <li><strong class="text-white">Diary Register:</strong> Logs all incoming receipts/letters with unique serials.</li>
+                            <li><strong class="text-white">Dispatch Register:</strong> Logs all outgoing letters with issue numbers.</li>
+                            <li><strong class="text-white">File Retention:</strong> Category A (Permanent), B (10-30 yrs), C (3-10 yrs).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div class="glass-panel p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center space-x-3 text-amber-400 font-bold">
+                            <i class="fa-solid fa-scale-balanced text-lg"></i>
+                            <h3>2. GFR & PPRA Procurement Rules</h3>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">CFA (Competent Financial Authority):</strong> Officer delegated power to sanction expenditure.</li>
+                            <li><strong class="text-white">PPRA Rule 12:</strong> Procurements > PKR 500,000 must be on PPRA website; > 3 Million in national press.</li>
+                            <li><strong class="text-white">Single Stage Two Envelope:</strong> Technical bid opened first; Financial opened after technical qualification.</li>
+                            <li><strong class="text-white">Bid Security (Earnest Money):</strong> Usually 2% to 5% of estimated bid price.</li>
+                            <li><strong class="text-white">Stock Verification:</strong> Annual physical verification required by GFR Rule 116.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="glass-panel p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center space-x-3 text-blue-400 font-bold">
+                            <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            <h3>3. PLPA & Border Port Terminals</h3>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">Administrative Control:</strong> PLPA operates under Ministry of Maritime Affairs.</li>
+                            <li><strong class="text-white">Torkham & Chaman:</strong> Key border terminals connecting Pakistan and Afghanistan.</li>
+                            <li><strong class="text-white">Taftan & Gabd:</strong> Primary land port trade gateways with Iran.</li>
+                            <li><strong class="text-white">Sost / Khunjerab Pass:</strong> World's highest dry port along Pakistan-China CPEC route.</li>
+                            <li><strong class="text-white">Wagah & Ganda Singh Wala:</strong> Key eastern border crossings with India.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Module 4 -->
+                    <div class="glass-panel p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center space-x-3 text-purple-400 font-bold">
+                            <i class="fa-solid fa-laptop-code text-lg"></i>
+                            <h3>4. MS Office & Automation Shortcuts</h3>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">Ctrl + Shift + L:</strong> Toggle AutoFilters in MS Excel.</li>
+                            <li><strong class="text-white">F4 / Ctrl + Y:</strong> Repeat last action or lock cell reference ($A$1) in formulas.</li>
+                            <li><strong class="text-white">Alt + = :</strong> AutoSum selected cell range in Excel.</li>
+                            <li><strong class="text-white">Ctrl + F2 / Ctrl + Shift + F12:</strong> Open Print Preview in MS Word.</li>
+                            <li><strong class="text-white">VLOOKUP / INDEX-MATCH:</strong> Used for tabular data search and reconciliation.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Module 5 -->
+                    <div class="glass-panel p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center space-x-3 text-pink-400 font-bold">
+                            <i class="fa-solid fa-envelope-open-text text-lg"></i>
+                            <h3>5. Official Drafting Formats</h3>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">Official Letter:</strong> Used for corresponding with external bodies/provincial governments.</li>
+                            <li><strong class="text-white">Office Memorandum (OM):</strong> Standard communication between Ministries/Departments.</li>
+                            <li><strong class="text-white">U.O. Note (Un-Official Note):</strong> Internal communication between secretarial divisions.</li>
+                            <li><strong class="text-white">Notification:</strong> Published in Official Gazette for statutory rules, appointments, postings.</li>
+                            <li><strong class="text-white">Endorsement:</strong> Used for forwarding copies of letters to subordinate offices.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Module 6 -->
+                    <div class="glass-panel p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center space-x-3 text-cyan-400 font-bold">
+                            <i class="fa-solid fa-user-shield text-lg"></i>
+                            <h3>6. Govt Conduct & Service Rules</h3>
+                        </div>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-white">E&D Rules 2020:</strong> Government Servants (Efficiency and Discipline) Rules.</li>
+                            <li><strong class="text-white">Minor Penalties:</strong> Censure, withholding promotion/increment, recovery of financial loss.</li>
+                            <li><strong class="text-white">Major Penalties:</strong> Demotion, compulsory retirement, removal or dismissal from service.</li>
+                            <li><strong class="text-white">Leave Rules 1980:</strong> Earned Leave (4 days/month), Casual Leave (maximum 25 days/year).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. GEMINI AI TUTOR VIEW -->
+            <section id="view-ai-tutor" class="tab-view hidden space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> Gemini 3 Flash AI Study Assistant
+                    </h2>
+                    <p class="text-xs text-slate-400">Ask any question on Secretariat Instructions, GFR/PPRA rules, or official drafting</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <div class="space-y-2">
+                        <label class="text-xs text-slate-300 block">Gemini API Key (Optional if system provides runtime key):</label>
+                        <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy... (Leave empty to use default runtime connection)" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs text-slate-300 block">Ask AI Tutor a question or request a custom MCQ/Draft prompt:</label>
+                        <div class="flex space-x-2">
+                            <input type="text" id="aiQueryInput" placeholder="e.g., Explain PPRA Rule 12 or write a sample Office Memorandum..." class="flex-1 p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <button onclick="askGeminiTutor()" id="aiAskBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Response Area -->
+                    <div id="aiResponseBox" class="hidden p-4 rounded-xl bg-slate-900 border border-emerald-500/30 text-xs text-slate-200 leading-relaxed whitespace-pre-wrap">
+                        <!-- Output injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. GAS & DATABASE VIEW -->
+            <section id="view-settings" class="tab-view hidden space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Google Sheets & Apps Script Connector</h2>
+                    <p class="text-xs text-slate-400">Sync test scores and candidate metrics directly to your Google Sheet</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-plug text-emerald-400"></i> Step 1: Connect Google Apps Script URL
+                    </h3>
+                    <div class="space-y-2">
+                        <label class="text-xs text-slate-300 block">Google Apps Script Web App URL Endpoint:</label>
+                        <div class="flex space-x-2">
+                            <input type="url" id="gasScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <button onclick="saveGasUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Save Link</button>
+                            <button onclick="testGasConnection()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700">Test Sync</button>
+                        </div>
+                        <p class="text-[11px] text-slate-400">When linked, mock exam scores and typing WPM results will automatically append to your Google Sheet database.</p>
+                    </div>
+
+                    <hr class="border-slate-800">
+
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-code text-amber-400"></i> Step 2: Google Apps Script Code (`Code.gs`)
+                    </h3>
+                    <div class="relative">
+                        <pre class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-400 overflow-x-auto select-all">
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    
+    // Auto-create headers if sheet is empty
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Timestamp", "Candidate Name", "Test Type", "Score/WPM", "Accuracy", "Details"]);
+    }
+    
+    sheet.appendRow([
+      new Date(),
+      data.candidateName || "Hafiz Zaheer Ahmad",
+      data.testType,
+      data.score,
+      data.accuracy,
+      data.details || ""
+    ]);
+    
+    return ContentService.createTextOutput(JSON.stringify({result: "success"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({result: "error", message: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Data & Engine Logic -->
+    <script>
+        const questionBank = [
+            // Secretariat Instructions & Filing (1-10)
+            {
+                id: 1, category: "office",
+                question: "According to standard Secretariat Instructions in Pakistan, on which side of the official file folder are 'Notes' recorded?",
+                options: ["Right side of the file folder", "Left side of the file folder", "In a separate loose jacket", "At the back of the folder"],
+                correct: 1,
+                explanation: "In federal office procedure, 'Notes' (opinions, precedents, and approvals) are placed on the LEFT side, while 'Correspondence' (letters/DFAs) is placed on the RIGHT side."
+            },
+            {
+                id: 2, category: "office",
+                question: "What does 'DFA' stand for in official government administration procedures?",
+                options: ["Draft for Approval", "Departmental Financial Audit", "Direct File Access", "Directorate Financial Allowance"],
+                correct: 0,
+                explanation: "DFA stands for 'Draft for Approval', placed on the right side of the file for signature/sanction by the competent authority."
+            },
+            {
+                id: 3, category: "office",
+                question: "Which official register is maintained to record all incoming receipts and letters in a government section?",
+                options: ["Dispatch Register", "Diary Register", "Stock Ledger", "Peon Book"],
+                correct: 1,
+                explanation: "The Diary Register logs all incoming mail/receipts, assigning each a unique Diary Number and date."
+            },
+            {
+                id: 4, category: "office",
+                question: "When referencing previous papers in a file, what type of flags are used for marking reference files?",
+                options: ["Numerical flags (1, 2, 3)", "Alphabetical flags (A, B, C)", "Roman flags (I, II, III)", "Color ribbons"],
+                correct: 1,
+                explanation: "Alphabetical flags (A, B, C) mark reference files, while numerical references mark pages under consideration."
+            },
+            {
+                id: 5, category: "office",
+                question: "In Secretariat filing terminology, what is a 'Un-Official Note' (U.O. Note)?",
+                options: ["A non-binding letter to private citizens", "Internal communication between different Divisions/Ministries", "An anonymous complaint", "A press release draft"],
+                correct: 1,
+                explanation: "A U.O. Note is used for inter-departmental or inter-ministerial communication within the federal government."
+            },
+            {
+                id: 6, category: "office",
+                question: "Which category of files in Secretariat record rules is retained permanently?",
+                options: ["Category A", "Category B", "Category C", "Category D"],
+                correct: 0,
+                explanation: "Category 'A' records are permanent historical/policy records that are never destroyed."
+            },
+            {
+                id: 7, category: "office",
+                question: "What is an 'Endorsement' in official correspondence?",
+                options: ["A bank guarantee approval", "Copying a letter to subordinate or relevant offices for information/action", "A performance report rating", "A budget allocation statement"],
+                correct: 1,
+                explanation: "Endorsement is added at the bottom of a communication to forward copies to other departments."
+            },
+            {
+                id: 8, category: "office",
+                question: "What document is published in the official Gazette of Pakistan for formal statutory notifications?",
+                options: ["Office Memorandum", "Gazette Notification", "U.O. Note", "Express Letter"],
+                correct: 1,
+                explanation: "Statutory rules, appointments, and policy decisions are published as Notifications in the Gazette of Pakistan."
+            },
+            {
+                id: 9, category: "office",
+                question: "What does the term 'PUC' stand for in official file processing?",
+                options: ["Paper Under Consideration", "Public Utility Commission", "Primary User Code", "Pending Urgent Case"],
+                correct: 0,
+                explanation: "PUC stands for 'Paper Under Consideration'—the active letter or document being processed on file."
+            },
+            {
+                id: 10, category: "office",
+                question: "Which officer is the Administrative Head of a Federal Ministry in Pakistan?",
+                options: ["Federal Minister", "Federal Secretary", "Joint Secretary", "Section Officer"],
+                correct: 1,
+                explanation: "The Federal Secretary is the administrative head and Principal Accounting Officer of a Ministry."
+            },
+
+            // GFR & PPRA Rules (11-20)
+            {
+                id: 11, category: "gfr",
+                question: "Under PPRA Rules 2004, public procurements exceeding what threshold must be advertised on the PPRA website?",
+                options: ["PKR 100,000", "PKR 500,000", "PKR 1,000,000", "PKR 2,500,000"],
+                correct: 1,
+                explanation: "Procurements exceeding PKR 500,000 must be mandatorily advertised on the PPRA website."
+            },
+            {
+                id: 12, category: "gfr",
+                question: "What does 'CFA' stand for in government expenditure approvals?",
+                options: ["Central Financial Agency", "Competent Financial Authority", "Chief Finance Auditor", "Certified Financial Accountant"],
+                correct: 1,
+                explanation: "CFA stands for Competent Financial Authority—the designated officer empowered to sanction expenditure."
+            },
+            {
+                id: 13, category: "gfr",
+                question: "According to General Financial Rules (GFR), physical verification of store inventory must be conducted at least:",
+                options: ["Once every quarter", "Once every year", "Once every 3 years", "Only when a storekeeper leaves"],
+                correct: 1,
+                explanation: "GFR requires physical verification of stores at least once a year by an independent officer."
+            },
+            {
+                id: 14, category: "gfr",
+                question: "In PPRA bidding, what is the standard range for Earnest Money / Bid Security?",
+                options: ["0.5% to 1%", "2% to 5%", "10% to 15%", "20% fixed"],
+                correct: 1,
+                explanation: "PPRA guidelines specify bid security/earnest money between 2% and 5% of the estimated bid cost."
+            },
+            {
+                id: 15, category: "gfr",
+                question: "Under PPRA Rules, in Single Stage Two Envelope bidding procedure, which envelope is opened first?",
+                options: ["Financial Proposal", "Technical Proposal", "Both together", "Commercial Discount"],
+                correct: 1,
+                explanation: "The Technical Proposal envelope is opened first; financial proposals remain sealed until technical evaluation is passed."
+            },
+            {
+                id: 16, category: "gfr",
+                question: "What is a 'Bin Card' in store ledger management?",
+                options: ["An employee attendance card", "A tag/card attached to store racks showing stock movement and current balance", "A credit card for local purchases", "A scrap disposal list"],
+                correct: 1,
+                explanation: "A Bin Card is kept with the physical items in the store to track receipts, issues, and real-time balance."
+            },
+            {
+                id: 17, category: "gfr",
+                question: "Public procurement tenders exceeding what value require publication in national newspapers under PPRA Rule 12?",
+                options: ["PKR 1 Million", "PKR 3 Million", "PKR 5 Million", "PKR 10 Million"],
+                correct: 1,
+                explanation: "Procurements over PKR 3 Million must be advertised in print newspapers as well as the PPRA website."
+            },
+            {
+                id: 18, category: "gfr",
+                question: "What is the primary role of the Principal Accounting Officer (PAO) in a Federal Ministry?",
+                options: ["To audit private firms", "To ensure financial regularity, propriety, and control over Ministry funds", "To sign all judicial orders", "To handle staff transfers"],
+                correct: 1,
+                explanation: "The Federal Secretary acts as PAO, responsible for proper expenditure and financial accountability."
+            },
+            {
+                id: 19, category: "gfr",
+                question: "What does 'Proprietary Purchase' mean under procurement rules?",
+                options: ["Purchasing items directly from a sole manufacturer/patent owner without competitive bidding", "Buying second-hand goods", "Purchasing through petty cash", "Emergency disaster buying"],
+                correct: 0,
+                explanation: "Proprietary purchases are allowed when only one specific manufacturer produces the required item."
+            },
+            {
+                id: 20, category: "gfr",
+                question: "What is the minimum response time allowed for national competitive bidding under PPRA rules from advertisement date?",
+                options: ["7 days", "15 days", "30 days", "45 days"],
+                correct: 1,
+                explanation: "Minimum response time for national tenders is 15 days; for international tenders, it is 30 days."
+            },
+
+            // PLPA & Border Logistics (21-30)
+            {
+                id: 21, category: "plpa",
+                question: "The Pakistan Land Port Authority (PLPA) operates under the administrative control of which Federal Ministry?",
+                options: ["Ministry of Interior", "Ministry of Maritime Affairs", "Ministry of Commerce", "Ministry of Defence"],
+                correct: 1,
+                explanation: "PLPA operates under the Ministry of Maritime Affairs to manage cross-border land ports."
+            },
+            {
+                id: 22, category: "plpa",
+                question: "Which major land port terminal handles the primary trade border crossing between Pakistan and China?",
+                options: ["Chaman Land Port", "Torkham Border Terminal", "Sost / Khunjerab Dry Port", "Taftan Border Station"],
+                correct: 2,
+                explanation: "Sost Dry Port at Khunjerab Pass is the northernmost land port connecting Pakistan and China."
+            },
+            {
+                id: 23, category: "plpa",
+                question: "Which border crossing terminal serves as the key land trade gateway between Pakistan and Iran?",
+                options: ["Wagah", "Taftan & Gabd", "Torkham", "Ganda Singh Wala"],
+                correct: 1,
+                explanation: "Taftan and Gabd in Balochistan serve as key land port terminals connecting Pakistan and Iran."
+            },
+            {
+                id: 24, category: "plpa",
+                question: "Which major land port terminal is located on the Pak-Afghan border in Khyber District?",
+                options: ["Torkham", "Chaman", "Badini", "Kharlachi"],
+                correct: 0,
+                explanation: "Torkham is the primary land border terminal located in Khyber District, Khyber Pakhtunkhwa."
+            },
+            {
+                id: 25, category: "plpa",
+                question: "Which land port crossing connects Chaman district in Balochistan with Spin Boldak in Afghanistan?",
+                options: ["Chaman Border Terminal", "Taftan", "Angoor Adda", "Ghulam Khan"],
+                correct: 0,
+                explanation: "Chaman border terminal links Balochistan with Spin Boldak, Afghanistan."
+            },
+            {
+                id: 26, category: "plpa",
+                question: "What is the primary objective of establishing the Pakistan Land Port Authority (PLPA)?",
+                options: ["To construct maritime ships", "To integrate, modernize, and facilitate cross-border trade, cargo handling, and passenger movement", "To collect income tax from citizens", "To manage air traffic control"],
+                correct: 1,
+                explanation: "PLPA modernizes land border infrastructure, streamlining customs, cargo, and trade logistics."
+            },
+            {
+                id: 27, category: "plpa",
+                question: "Where is the Headquarters of the Pakistan Land Port Authority located?",
+                options: ["Karachi", "Lahore", "Islamabad", "Peshawar"],
+                correct: 2,
+                explanation: "PLPA Headquarters is situated in Islamabad."
+            },
+            {
+                id: 28, category: "plpa",
+                question: "Which eastern border crossing terminal in Punjab handles trade and movement with India?",
+                options: ["Wagah & Ganda Singh Wala", "Torkham", "Taftan", "Chaman"],
+                correct: 0,
+                explanation: "Wagah (Lahore) and Ganda Singh Wala (Kasur) are key border terminals with India."
+            },
+            {
+                id: 29, category: "plpa",
+                question: "In integrated border management, what does 'Single Window' system mean?",
+                options: ["A single office room", "A digital platform allowing traders to submit all import/export documents at one entry point", "A single tax rate", "A single cargo truck lane"],
+                correct: 1,
+                explanation: "Pakistan Single Window (PSW) integrates customs, border management, and regulatory approvals digitally."
+            },
+            {
+                id: 30, category: "plpa",
+                question: "Which agency handles customs clearance and tariff collection at PLPA border terminals?",
+                options: ["Federal Board of Revenue (FBR) / Pakistan Customs", "FIA", "ANF", "Motorway Police"],
+                correct: 0,
+                explanation: "Pakistan Customs under FBR handles tariff collection and goods examination at land ports."
+            },
+
+            // MS Office & IT (31-40)
+            {
+                id: 31, category: "it",
+                question: "In MS Excel, which shortcut key locks cell references (e.g., changing A1 to $A$1)?",
+                options: ["F2", "F4", "F8", "Ctrl + L"],
+                correct: 1,
+                explanation: "Pressing F4 while editing a formula locks references into absolute values ($A$1)."
+            },
+            {
+                id: 32, category: "it",
+                question: "In MS Word, what is the keyboard shortcut for 'Print Preview'?",
+                options: ["Ctrl + P", "Ctrl + Shift + F12", "Alt + P", "Ctrl + F2"],
+                correct: 3,
+                explanation: "Ctrl + F2 opens the Print Preview window in Microsoft Word."
+            },
+            {
+                id: 33, category: "it",
+                question: "Which Excel function counts non-empty cells including both numbers and text?",
+                options: ["COUNT", "COUNTA", "COUNTBLANK", "SUM"],
+                correct: 1,
+                explanation: "COUNTA counts all non-empty cells regardless of data type."
+            },
+            {
+                id: 34, category: "it",
+                question: "Which key combination toggles AutoFilters on or off in MS Excel?",
+                options: ["Ctrl + Shift + L", "Alt + F4", "Ctrl + F5", "Shift + F11"],
+                correct: 0,
+                explanation: "Ctrl + Shift + L immediately applies or removes AutoFilter dropdowns in Excel."
+            },
+            {
+                id: 35, category: "it",
+                question: "In MS Word, what does 'Ctrl + Shift + C' do?",
+                options: ["Copy selected text", "Copy formatting only (Format Painter)", "Center align text", "Capitalize all letters"],
+                correct: 1,
+                explanation: "Ctrl + Shift + C copies formatting attributes; Ctrl + Shift + V applies them."
+            },
+            {
+                id: 36, category: "it",
+                question: "What function in Excel searches for a value in the first column of a table and returns a value in the same row from a specified column?",
+                options: ["HLOOKUP", "VLOOKUP", "CONCATENATE", "IFERROR"],
+                correct: 1,
+                explanation: "VLOOKUP performs vertical searches in table columns."
+            },
+            {
+                id: 37, category: "it",
+                question: "In MS Word, how do you insert a page break quickly using keyboard?",
+                options: ["Ctrl + Enter", "Alt + Enter", "Shift + Enter", "Tab + Enter"],
+                correct: 0,
+                explanation: "Ctrl + Enter immediately forces a new page break."
+            },
+            {
+                id: 38, category: "it",
+                question: "What does 'OAS' stand for in modern government office administration?",
+                options: ["Office Automation System", "Official Accounts Service", "Online Audit Solution", "Organizational Asset Software"],
+                correct: 0,
+                explanation: "OAS stands for Office Automation System (E-Office) used across federal ministries."
+            },
+            {
+                id: 39, category: "it",
+                question: "Which key combination re-does the last undone action in MS Word/Excel?",
+                options: ["Ctrl + Z", "Ctrl + Y", "Ctrl + R", "Alt + Z"],
+                correct: 1,
+                explanation: "Ctrl + Y re-does an action, while Ctrl + Z undoes it."
+            },
+            {
+                id: 40, category: "it",
+                question: "What key is used to start a slideshow from the beginning in MS PowerPoint?",
+                options: ["F5", "Shift + F5", "F7", "F11"],
+                correct: 0,
+                explanation: "F5 launches PowerPoint presentation from slide 1; Shift + F5 starts from current slide."
+            },
+
+            // English & Correspondence (41-50)
+            {
+                id: 41, category: "english",
+                question: "Choose the standard phraseology used in federal official communications:",
+                options: [
+                    "I am directed to convey the sanction of the Competent Authority.",
+                    "Competent Authority told me to write this approval letter.",
+                    "I am approving this on behalf of Authority directly.",
+                    "Written by order of authority for your information."
+                ],
+                correct: 0,
+                explanation: "'I am directed to convey...' is the standard official phraseology used in federal government correspondence."
+            },
+            {
+                id: 42, category: "english",
+                question: "Select the synonym for the administrative term 'Sanction':",
+                options: ["Delay", "Formal Authorization", "Rejection", "Inquiry"],
+                correct: 1,
+                explanation: "In government administrative context, 'Sanction' means formal approval or financial authorization."
+            },
+            {
+                id: 43, category: "english",
+                question: "What is the correct meaning of 'Prima Facie' in official inquiries?",
+                options: ["At first sight / based on initial impression", "Final verdict", "Confidential record", "Without delay"],
+                correct: 0,
+                explanation: "Prima Facie means evidence that is sufficient to establish a fact unless disproved."
+            },
+            {
+                id: 44, category: "english",
+                question: "Identify the correct official spelling:",
+                options: ["Bureaucracy", "Beurocracy", "Bueraucracy", "Buorocracy"],
+                correct: 0,
+                explanation: "'Bureaucracy' is the correct spelling."
+            },
+            {
+                id: 45, category: "english",
+                question: "Which word best completes: 'The proposal was submitted _____ the competent authority for concurrence.'",
+                options: ["at", "to", "with", "on"],
+                correct: 1,
+                explanation: "Proposals are submitted 'to' the competent authority."
+            },
+            {
+                id: 46, category: "english",
+                question: "What does the Latin abbreviation 'e.g.' stand for?",
+                options: ["Exempli gratia (for example)", "Id est (that is)", "Et cetera (and so on)", "Nolle prosequi"],
+                correct: 0,
+                explanation: "'e.g.' stands for exempli gratia, meaning 'for example'."
+            },
+            {
+                id: 47, category: "english",
+                question: "Select the antonym of 'Superfluous':",
+                options: ["Essential", "Excessive", "Redundant", "Unnecessary"],
+                correct: 0,
+                explanation: "'Superfluous' means unnecessary or extra; its antonym is 'Essential'."
+            },
+            {
+                id: 48, category: "english",
+                question: "In government correspondence, what does 'Ad-hoc' mean?",
+                options: ["Permanent post", "Created or done for a particular purpose only", "Under judicial review", "Expired order"],
+                correct: 1,
+                explanation: "'Ad-hoc' refers to temporary arrangements made for a specific purpose."
+            },
+            {
+                id: 49, category: "english",
+                question: "Choose the correctly punctuated official phrase:",
+                options: [
+                    "With reference to your letter No. 10/2026-Admin, dated 15th July, 2026.",
+                    "With reference to your letter No 10/2026-Admin dated 15th July 2026",
+                    "With reference to your letter No, 10-2026-Admin dated 15 July 2026",
+                    "With reference, to your letter No. 10/2026 Admin dated 15th July 2026"
+                ],
+                correct: 0,
+                explanation: "Option A follows standard punctuation rules for referencing government letters."
+            },
+            {
+                id: 50, category: "english",
+                question: "What is the meaning of 'Ex-Post Facto' approval?",
+                options: ["Approval granted after an action has already been taken", "Approval granted prior to work", "Conditional approval subject to budget", "Rejection of file"],
+                correct: 0,
+                explanation: "Ex-Post Facto approval means retroactive authorization for an action already performed."
+            }
+        ];
+
+        const typingPassages = [
+            {
+                id: 1, title: "Official Note-Sheet #1 (Procurement Sanction)",
+                text: "ADMINISTRATIVE NOTE SHEET: Subject: Acquisition of Office Machinery and Automation Equipment for Pakistan Land Port Authority (PLPA) Headquarters. The Competent Financial Authority has been pleased to accord financial sanction for the acquisition of store inventory as per PPRA Rule 12 guidelines. All stock ledgers and Bin Cards must be updated in accordance with General Financial Rules."
+            },
+            {
+                id: 2, title: "Official Memorandum #2 (File Movement Discipline)",
+                text: "OFFICIAL MEMORANDUM: It is directed to communicate that all administrative officers and supervisory staff shall ensure strict adherence to Secretariat Instructions regarding official file movement, diary registration, and dispatch procedures. All correspondence must be flagged properly with alphabetical flags for reference and numerical flags for pages under consideration prior to submission."
+            },
+            {
+                id: 3, title: "Border Logistics Briefing #3 (Torkham & Chaman Operations)",
+                text: "BORDER LOGISTICS REPORT: Pakistan Land Port Authority continues to modernize operational facilities across key land border terminals including Torkham, Chaman, Taftan, and Sost. Upgraded cargo processing centers ensure streamlined cross-border trade, enhanced security compliance, and efficient customs clearance under integrated single-window operations."
+            },
+            {
+                id: 4, title: "Inventory Audit Report #4 (CICP Naval HQ Standards)",
+                text: "INVENTORY AUDIT REPORT: Physical verification of all store inventory at Central Inventory Control Point has been conducted pursuant to GFR Rule 116. Stock replenishment slips, high-priority orders to RRC firms, and CFA approvals for high-value machinery have been audited with zero discrepancy. Store keepers are instructed to maintain web inventory logs."
+            },
+            {
+                id: 5, title: "PPRA Tender Evaluation Draft #5 (Bidding Compliance)",
+                text: "TENDER EVALUATION DRAFT: Tenders for integrated border security automation were opened under Single Stage Two Envelope bidding procedure. Technical proposals were evaluated by the constituted committee, and financial bids of technically qualified vendors were opened publicly. Earnest money deposits of unsuccessful bidders are being refunded."
+            },
+            {
+                id: 6, title: "Circular #6 (Safety & OSHA Compliance at Border Ports)",
+                text: "OFFICIAL CIRCULAR: In compliance with Occupational Safety and Health Administration guidelines, all supervisory personnel stationed at border terminals must strictly enforce work permit procedures, emergency action plans, and fire safety protocols. Regular safety inspections shall be logged in the primary station register."
+            }
+        ];
+
+        let state = {
+            candidateName: "Hafiz Zaheer Ahmad",
+            gasUrl: localStorage.getItem("plpa_gas_url") || "",
+            geminiApiKey: localStorage.getItem("plpa_gemini_key") || "",
+            practiceIndex: 0,
+            practiceFiltered: [],
+            mockActive: false,
+            mockIndex: 0,
+            mockQuestions: [],
+            mockUserAnswers: {},
+            mockTimer: null,
+            mockTimeRemaining: 1500,
+            typingTimer: null,
+            typingTimeRemaining: 180,
+            typingTotalTime: 180,
+            typingActive: false,
+            typingCurrentPassageIdx: 0,
+            stats: JSON.parse(localStorage.getItem("plpa_stats")) || {
+                mcqAttempted: 0,
+                mcqCorrect: 0,
+                mocksCompleted: 0,
+                bestMockPercent: 0,
+                bestWpm: 0,
+                bestTypingAcc: 0
+            }
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active-tab', 'bg-emerald-600', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab', 'bg-emerald-600', 'text-white');
+                activeBtn.classList.remove('text-slate-400');
+            }
+
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+            const activeView = document.getElementById(`view-${tabId}`);
+            if (activeView) activeView.classList.remove('hidden');
+
+            if (tabId === 'practice') loadPracticeQuestion();
+            if (tabId === 'typing' && !state.typingActive) loadTypingPassage();
+            updateStatsUI();
+        }
+
+        function filterPracticeCategory(category) {
+            if (category === 'all') {
+                state.practiceFiltered = [...questionBank];
+            } else {
+                state.practiceFiltered = questionBank.filter(q => q.category === category);
+            }
+            state.practiceIndex = 0;
+            loadPracticeQuestion();
+        }
+
+        function startCategoryPractice(category) {
+            switchTab('practice');
+            document.getElementById('practiceCategorySelect').value = category;
+            filterPracticeCategory(category);
+        }
+
+        function loadPracticeQuestion() {
+            if (!state.practiceFiltered.length) state.practiceFiltered = [...questionBank];
+            const q = state.practiceFiltered[state.practiceIndex];
+            const container = document.getElementById('practiceQuestionBody');
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold uppercase">${q.category}</span>
+                        <span class="text-slate-400">Question ${state.practiceIndex + 1} of ${state.practiceFiltered.length}</span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-bold text-white leading-relaxed">${q.question}</h3>
+
+                    <div class="space-y-2 pt-2">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="checkPracticeAnswer(${idx})" class="opt-btn w-full text-left p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs sm:text-sm hover:border-slate-700 transition flex items-center justify-between">
+                                <span><strong class="text-slate-400 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-regular fa-circle text-slate-600"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="practiceExplanation" class="hidden p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30 space-y-2 text-xs">
+                        <span class="font-bold text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> Official Rule & Explanation:</span>
+                        <p class="text-slate-300 leading-relaxed">${q.explanation}</p>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                        <button onclick="prevPracticeQuestion()" ${state.practiceIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs disabled:opacity-50">Previous</button>
+                        <button onclick="nextPracticeQuestion()" class="px-5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold">Next Question</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPracticeAnswer(selectedIndex) {
+            const q = state.practiceFiltered[state.practiceIndex];
+            const buttons = document.querySelectorAll('.opt-btn');
+            
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-400');
+                } else if (idx === selectedIndex) {
+                    btn.classList.add('border-red-500', 'bg-red-500/10', 'text-red-400');
+                }
+            });
+
+            document.getElementById('practiceExplanation').classList.remove('hidden');
+
+            state.stats.mcqAttempted++;
+            if (selectedIndex === q.correct) state.stats.mcqCorrect++;
+            saveStats();
+        }
+
+        function nextPracticeQuestion() {
+            if (state.practiceIndex < state.practiceFiltered.length - 1) {
+                state.practiceIndex++;
+                loadPracticeQuestion();
+            }
+        }
+
+        function prevPracticeQuestion() {
+            if (state.practiceIndex > 0) {
+                state.practiceIndex--;
+                loadPracticeQuestion();
+            }
+        }
+
+        function startMockExam() {
+            // Shuffle and pick 25 random questions
+            const shuffled = [...questionBank].sort(() => 0.5 - Math.random());
+            state.mockQuestions = shuffled.slice(0, 25);
+            state.mockActive = true;
+            state.mockIndex = 0;
+            state.mockUserAnswers = {};
+            state.mockTimeRemaining = 1500;
+
+            document.getElementById('mockStartScreen').classList.add('hidden');
+            document.getElementById('mockResultsScreen').classList.add('hidden');
+            document.getElementById('mockExamActiveScreen').classList.remove('hidden');
+
+            clearInterval(state.mockTimer);
+            state.mockTimer = setInterval(updateMockTimer, 1000);
+            loadMockQuestion();
+        }
+
+        function updateMockTimer() {
+            state.mockTimeRemaining--;
+            const mins = Math.floor(state.mockTimeRemaining / 60);
+            const secs = state.mockTimeRemaining % 60;
+            document.getElementById('mockTimerDisplay').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            if (state.mockTimeRemaining <= 0) {
+                finishMockExam();
+            }
+        }
+
+        function loadMockQuestion() {
+            const q = state.mockQuestions[state.mockIndex];
+            document.getElementById('mockCurrentIndex').innerText = state.mockIndex + 1;
+            document.getElementById('mockTotalQuestions').innerText = state.mockQuestions.length;
+
+            const selectedOpt = state.mockUserAnswers[state.mockIndex];
+
+            document.getElementById('mockQuestionArea').innerHTML = `
+                <div class="space-y-4">
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-semibold uppercase">${q.category}</span>
+                    <h3 class="text-base font-bold text-white leading-relaxed">${q.question}</h3>
+                    <div class="space-y-2">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="selectMockOption(${idx})" class="w-full text-left p-3.5 rounded-xl border ${selectedOpt === idx ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-semibold' : 'bg-slate-900 border-slate-800 text-slate-300'} text-xs sm:text-sm transition">
+                                <strong class="mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMockOption(idx) {
+            state.mockUserAnswers[state.mockIndex] = idx;
+            loadMockQuestion();
+        }
+
+        function nextMockQuestion() {
+            if (state.mockIndex < state.mockQuestions.length - 1) {
+                state.mockIndex++;
+                loadMockQuestion();
+            } else {
+                finishMockExam();
+            }
+        }
+
+        function prevMockQuestion() {
+            if (state.mockIndex > 0) {
+                state.mockIndex--;
+                loadMockQuestion();
+            }
+        }
+
+        function finishMockExam() {
+            clearInterval(state.mockTimer);
+            state.mockActive = false;
+
+            let correctCount = 0;
+            state.mockQuestions.forEach((q, idx) => {
+                if (state.mockUserAnswers[idx] === q.correct) correctCount++;
+            });
+
+            const percentage = Math.round((correctCount / state.mockQuestions.length) * 100);
+
+            state.stats.mocksCompleted++;
+            if (percentage > state.stats.bestMockPercent) state.stats.bestMockPercent = percentage;
+            saveStats();
+
+            document.getElementById('mockExamActiveScreen').classList.add('hidden');
+            document.getElementById('mockResultsScreen').classList.remove('hidden');
+
+            document.getElementById('resultScore').innerText = `${correctCount} / ${state.mockQuestions.length}`;
+            document.getElementById('resultPercentage').innerText = `${percentage}%`;
+
+            const feedback = document.getElementById('resultFeedback');
+            if (percentage >= 85) {
+                feedback.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-trophy"></i> Outstanding!</span> Your score places you in prime position #1 for BPS-14 Admin Supervisor seat.`;
+            } else if (percentage >= 70) {
+                feedback.innerHTML = `<span class="text-amber-400 font-bold"><i class="fa-solid fa-circle-check"></i> Good Result!</span> Revise Secretariat filing and PPRA rules to push past 85%+.`;
+            } else {
+                feedback.innerHTML = `<span class="text-red-400 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> Practice Needed.</span> Review the study notes hub and re-take practice questions.`;
+            }
+
+            syncToGoogleSheets("Mock Exam", `${correctCount}/${state.mockQuestions.length}`, `${percentage}%`);
+        }
+
+        function resetMockExam() {
+            document.getElementById('mockResultsScreen').classList.add('hidden');
+            document.getElementById('mockStartScreen').classList.remove('hidden');
+        }
+
+        function loadTypingPassage() {
+            const passageObj = typingPassages[state.typingCurrentPassageIdx];
+            document.getElementById('typingPassageTitle').innerText = passageObj.title;
+            const display = document.getElementById('typingPassageDisplay');
+            display.innerHTML = passageObj.text.split('').map((char, idx) => `<span id="char-${idx}">${char}</span>`).join('');
+            document.getElementById('typingPassageProgress').innerText = `0 / ${passageObj.text.length} Chars`;
+        }
+
+        function shuffleTypingPassage() {
+            state.typingCurrentPassageIdx = (state.typingCurrentPassageIdx + 1) % typingPassages.length;
+            resetTypingTest();
+        }
+
+        function startTypingTest() {
+            state.typingTotalTime = parseInt(document.getElementById('typingTimerSelect').value);
+            state.typingTimeRemaining = state.typingTotalTime;
+            state.typingActive = true;
+
+            const input = document.getElementById('typingInputField');
+            input.disabled = false;
+            input.value = "";
+            input.focus();
+
+            document.getElementById('startTypingBtn').disabled = true;
+
+            clearInterval(state.typingTimer);
+            state.typingTimer = setInterval(updateTypingTimer, 1000);
+        }
+
+        function updateTypingTimer() {
+            state.typingTimeRemaining--;
+            const mins = Math.floor(state.typingTimeRemaining / 60);
+            const secs = state.typingTimeRemaining % 60;
+            document.getElementById('typingTimer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            if (state.typingTimeRemaining <= 0) {
+                finishTypingTest();
+            }
+        }
+
+        function handleTypingInput() {
+            if (!state.typingActive) return;
+
+            const passageObj = typingPassages[state.typingCurrentPassageIdx];
+            const targetText = passageObj.text;
+            const typed = document.getElementById('typingInputField').value;
+            let errors = 0;
+
+            targetText.split('').forEach((char, idx) => {
+                const charSpan = document.getElementById(`char-${idx}`);
+                if (!charSpan) return;
+
+                if (idx < typed.length) {
+                    if (typed[idx] === char) {
+                        charSpan.className = "typing-correct";
+                    } else {
+                        charSpan.className = "typing-incorrect";
+                        errors++;
+                    }
+                } else if (idx === typed.length) {
+                    charSpan.className = "typing-current";
+                } else {
+                    charSpan.className = "";
+                }
+            });
+
+            document.getElementById('typingPassageProgress').innerText = `${typed.length} / ${targetText.length} Chars`;
+
+            // Calculate live WPM
+            const timeElapsedMins = (state.typingTotalTime - state.typingTimeRemaining) / 60 || 0.01;
+            const netWpm = Math.max(0, Math.round(((typed.length - errors) / 5) / timeElapsedMins));
+            const accuracy = typed.length > 0 ? Math.max(0, Math.round(((typed.length - errors) / typed.length) * 100)) : 100;
+
+            document.getElementById('typingWpm').innerText = `${netWpm} WPM`;
+            document.getElementById('typingAccuracy').innerText = `${accuracy}%`;
+            document.getElementById('typingErrors').innerText = errors;
+
+            // Auto-finish if full passage is typed
+            if (typed.length >= targetText.length) {
+                finishTypingTest();
+            }
+        }
+
+        function finishTypingTest() {
+            clearInterval(state.typingTimer);
+            state.typingActive = false;
+            document.getElementById('typingInputField').disabled = true;
+            document.getElementById('startTypingBtn').disabled = false;
+
+            const finalWpm = parseInt(document.getElementById('typingWpm').innerText);
+            const finalAcc = parseInt(document.getElementById('typingAccuracy').innerText);
+
+            if (finalWpm > state.stats.bestWpm) {
+                state.stats.bestWpm = finalWpm;
+                state.stats.bestTypingAcc = finalAcc;
+                saveStats();
+            }
+
+            syncToGoogleSheets("Typing Skill Test", `${finalWpm} WPM`, `${finalAcc}%`);
+        }
+
+        function resetTypingTest() {
+            clearInterval(state.typingTimer);
+            state.typingActive = false;
+            document.getElementById('typingInputField').disabled = true;
+            document.getElementById('typingInputField').value = "";
+            document.getElementById('startTypingBtn').disabled = false;
+            document.getElementById('typingWpm').innerText = "0 WPM";
+            document.getElementById('typingAccuracy').innerText = "100%";
+            document.getElementById('typingErrors').innerText = "0";
+            document.getElementById('typingTimer').innerText = "03:00";
+            loadTypingPassage();
+        }
+
+        async function askGeminiTutor() {
+            const query = document.getElementById('aiQueryInput').value.trim();
+            const customApiKey = document.getElementById('geminiApiKeyInput').value.trim();
+            const apiKey = customApiKey || ""; // Canvas injects key dynamically if left empty
+            
+            if (!query) return;
+
+            const box = document.getElementById('aiResponseBox');
+            const askBtn = document.getElementById('aiAskBtn');
+
+            box.classList.remove('hidden');
+            box.innerHTML = `<span class="text-amber-400 font-bold"><i class="fa-solid fa-spinner fa-spin"></i> Consulting Gemini 3 Flash AI Tutor...</span>`;
+            askBtn.disabled = true;
+
+            const systemPrompt = "You are a world-class Federal Government Secretariat & PLPA Admin Supervisor Exam Tutor in Pakistan. Answer questions accurately according to Secretariat Instructions, GFR, PPRA Rules 2004, and official Pakistani administrative practices.";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received from Gemini.";
+                box.innerHTML = `<strong class="text-emerald-400 block mb-2"><i class="fa-solid fa-robot"></i> AI Tutor Guidance:</strong>${reply}`;
+            } catch (err) {
+                box.innerHTML = `<span class="text-red-400"><i class="fa-solid fa-circle-exclamation"></i> Error connecting to Gemini API: ${err.message}</span>`;
+            } finally {
+                askBtn.disabled = false;
+            }
+        }
+
+        function saveStats() {
+            localStorage.setItem("plpa_stats", JSON.stringify(state.stats));
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('statMcqTotal').innerText = state.stats.mcqAttempted;
+            const acc = state.stats.mcqAttempted > 0 ? Math.round((state.stats.mcqCorrect / state.stats.mcqAttempted) * 100) : 0;
+            document.getElementById('statMcqAcc').innerText = `${acc}%`;
+            document.getElementById('statMocksCompleted').innerText = state.stats.mocksCompleted;
+            document.getElementById('statBestMock').innerText = `${state.stats.bestMockPercent}%`;
+            document.getElementById('statBestWpm').innerText = state.stats.bestWpm;
+            document.getElementById('statTypingAcc').innerText = `${state.stats.bestTypingAcc}%`;
+
+            const winScore = Math.min(100, Math.round((acc * 0.35) + (state.stats.bestMockPercent * 0.45) + (Math.min(state.stats.bestWpm / 40, 1) * 20)));
+            document.getElementById('winScorePercent').innerText = `${winScore}%`;
+            document.getElementById('winScoreBar').style.width = `${winScore}%`;
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById('gasScriptUrl').value.trim();
+            if (url) {
+                state.gasUrl = url;
+                localStorage.setItem("plpa_gas_url", url);
+                document.getElementById('syncStatusBadge').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Connected`;
+            }
+        }
+
+        function testGasConnection() {
+            saveGasUrl();
+            if (!state.gasUrl) {
+                alert("Please enter a valid Google Apps Script URL first.");
+                return;
+            }
+            syncToGoogleSheets("System Test", "Connection OK", "100%");
+            alert("Test sync payload sent to Google Sheets!");
+        }
+
+        function syncToGoogleSheets(testType, score, accuracy) {
+            if (!state.gasUrl) return;
+
+            const payload = {
+                candidateName: state.candidateName,
+                testType: testType,
+                score: score,
+                accuracy: accuracy,
+                details: `Date: ${new Date().toLocaleDateString()}`
+            };
+
+            fetch(state.gasUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).catch(e => console.log("Sync error:", e));
+        }
+
+        window.onload = function() {
+            if (state.gasUrl) {
+                document.getElementById('gasScriptUrl').value = state.gasUrl;
+                document.getElementById('syncStatusBadge').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Connected`;
+            }
+            filterPracticeCategory('all');
+            updateStatsUI();
+        };
+    </script>
+</body>
+</html>
